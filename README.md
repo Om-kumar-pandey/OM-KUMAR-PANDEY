@@ -2,10 +2,16 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./light.svg" />
-    <img alt="Om Kumar Pandey — Developer Profile Banner" src="./dark.svg" width="100%" />
+    <img alt="Om Kumar Pandey — Futuristic GitHub Portfolio Dashboard" src="./dark.svg" width="100%" />
   </picture>
 
-  <br /><br />
+  <br />
+
+  <p>
+    <a href="https://github.com/Om-kumar-pandey/BuildBid"><strong>BuildBid ↗</strong></a> &nbsp;·&nbsp;
+    <a href="https://github.com/Om-kumar-pandey/EduVision"><strong>EduVision ↗</strong></a> &nbsp;·&nbsp;
+    <a href="https://github.com/Om-kumar-pandey/SkillBarter"><strong>SkillBarter ↗</strong></a>
+  </p>
 
   <p>
     <a href="#about-me"><strong>About</strong></a> &nbsp;·&nbsp;
