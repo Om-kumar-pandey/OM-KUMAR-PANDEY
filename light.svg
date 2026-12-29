@@ -1,0 +1,236 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" width="100%" role="img" aria-labelledby="title desc">
+  <title id="title">Om Kumar Pandey — Developer Profile Banner (Light Theme)</title>
+  <desc id="desc">Innovation-Driven, Technology Enthusiast, AI-Assisted Builder, and Aspiring Entrepreneur. Computer Science Engineering student building real-world projects including BuildBid, EduVision, and SkillBarter.</desc>
+
+  <defs>
+    <linearGradient id="bg-grad-l" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="50%" stop-color="#F5F8FD"/>
+      <stop offset="100%" stop-color="#EEF3FA"/>
+    </linearGradient>
+
+    <linearGradient id="border-grad-l" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0891B2" stop-opacity="0.42"/>
+      <stop offset="50%" stop-color="#7C3AED" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#059669" stop-opacity="0.40"/>
+    </linearGradient>
+
+    <linearGradient id="name-grad-l" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="58%" stop-color="#0E7490"/>
+      <stop offset="100%" stop-color="#5B21B6"/>
+    </linearGradient>
+
+    <linearGradient id="accent-bar-l" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0891B2"/>
+      <stop offset="52%" stop-color="#7C3AED"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+
+    <linearGradient id="term-bg-l" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F8FAFC"/>
+    </linearGradient>
+
+    <linearGradient id="term-border-l" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0891B2" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#7C3AED" stop-opacity="0.28"/>
+    </linearGradient>
+
+    <radialGradient id="glow-cyan-l" cx="14%" cy="18%" r="48%">
+      <stop offset="0%" stop-color="#06B6D4" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#06B6D4" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="glow-violet-l" cx="88%" cy="82%" r="46%">
+      <stop offset="0%" stop-color="#7C3AED" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#7C3AED" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="glow-emerald-l" cx="55%" cy="100%" r="40%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+    </radialGradient>
+
+    <pattern id="grid-l" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#CBD5E1" stroke-width="0.7" stroke-opacity="0.48"/>
+    </pattern>
+
+    <filter id="panel-shadow-l" x="-6%" y="-6%" width="112%" height="118%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#0F172A" flood-opacity="0.08"/>
+    </filter>
+
+    <clipPath id="card-clip-l">
+      <rect x="12" y="12" width="1176" height="356" rx="18"/>
+    </clipPath>
+
+    <style>
+      .sans { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; }
+      .mono { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; }
+
+      @keyframes blink {
+        0%, 49% { opacity: 1; }
+        50%, 100% { opacity: 0; }
+      }
+      @keyframes pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.45; }
+      }
+      .cursor { animation: blink 1.15s step-end infinite; }
+      .status-dot { animation: pulse 2.4s ease-in-out infinite; }
+
+      @media (prefers-reduced-motion: reduce) {
+        .cursor, .status-dot { animation: none; }
+      }
+    </style>
+  </defs>
+
+  <!-- Outer Card Clipping Group -->
+  <g clip-path="url(#card-clip-l)">
+    <!-- Base Background -->
+    <rect x="12" y="12" width="1176" height="356" fill="url(#bg-grad-l)"/>
+
+    <!-- Subtle Engineering Grid -->
+    <rect x="12" y="12" width="1176" height="356" fill="url(#grid-l)"/>
+
+    <!-- Ambient Radial Glows -->
+    <rect x="12" y="12" width="1176" height="356" fill="url(#glow-cyan-l)"/>
+    <rect x="12" y="12" width="1176" height="356" fill="url(#glow-violet-l)"/>
+    <rect x="12" y="12" width="1176" height="356" fill="url(#glow-emerald-l)"/>
+
+    <!-- Top Chrome Bar Surface -->
+    <rect x="12" y="12" width="1176" height="42" fill="#FFFFFF" fill-opacity="0.78"/>
+    <line x1="12" y1="54" x2="1188" y2="54" stroke="#E2E8F0" stroke-width="1"/>
+
+    <!-- Top Accent Line -->
+    <line x1="12" y1="12.75" x2="1188" y2="12.75" stroke="url(#accent-bar-l)" stroke-width="2.2" stroke-opacity="0.90"/>
+
+    <!-- Window Dots -->
+    <circle cx="38" cy="33" r="5" fill="#F43F5E" fill-opacity="0.80"/>
+    <circle cx="56" cy="33" r="5" fill="#F59E0B" fill-opacity="0.85"/>
+    <circle cx="74" cy="33" r="5" fill="#10B981" fill-opacity="0.85"/>
+
+    <!-- Center Path Pill -->
+    <rect x="430" y="21" width="340" height="24" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/>
+    <text x="600" y="37" text-anchor="middle" class="mono" font-size="11" fill="#475569">
+      <tspan fill="#0891B2" font-weight="600">Om-kumar-pandey</tspan>
+      <tspan fill="#94A3B8"> / </tspan>
+      <tspan fill="#1E293B">OM-KUMAR-PANDEY</tspan>
+      <tspan fill="#94A3B8"> · </tspan>
+      <tspan fill="#6D28D9" font-weight="600">main</tspan>
+    </text>
+
+    <!-- Right Status Pill -->
+    <rect x="1008" y="21" width="152" height="24" rx="12" fill="#ECFDF5" stroke="#10B981" stroke-opacity="0.55" stroke-width="0.9"/>
+    <circle cx="1026" cy="33" r="3.8" fill="#059669" class="status-dot"/>
+    <text x="1038" y="37" class="mono" font-size="10.2" font-weight="700" letter-spacing="1.1" fill="#047857">ACTIVE BUILDER</text>
+
+    <!-- Left Column: Identity -->
+    <g>
+      <!-- Eyebrow Badge -->
+      <rect x="52" y="80" width="244" height="26" rx="13" fill="#ECFEFF" stroke="#0891B2" stroke-opacity="0.38" stroke-width="1"/>
+      <circle cx="68" cy="93" r="3" fill="#0891B2"/>
+      <text x="80" y="97" class="mono" font-size="10.2" font-weight="700" letter-spacing="1.1" fill="#0E7490">COMPUTER SCIENCE ENGINEERING</text>
+
+      <!-- Display Name -->
+      <text x="52" y="158" class="sans" font-size="50" font-weight="800" letter-spacing="-0.8" fill="url(#name-grad-l)">Om Kumar Pandey</text>
+
+      <!-- Accent Rule -->
+      <rect x="52" y="174" width="168" height="3.5" rx="2" fill="url(#accent-bar-l)"/>
+
+      <!-- Headline -->
+      <text x="52" y="209" class="sans" font-size="17" font-weight="600" fill="#0F172A">
+        <tspan>Innovation-Driven</tspan>
+        <tspan fill="#94A3B8" dx="8">|</tspan>
+        <tspan dx="8">Technology Enthusiast</tspan>
+      </text>
+      <text x="52" y="234" class="sans" font-size="17" font-weight="600" fill="#334155">
+        <tspan fill="#0E7490">AI-Assisted Builder</tspan>
+        <tspan fill="#94A3B8" dx="8">|</tspan>
+        <tspan fill="#6D28D9" dx="8">Aspiring Entrepreneur</tspan>
+      </text>
+
+      <!-- Concise Tagline -->
+      <text x="52" y="263" class="sans" font-size="13.5" fill="#475569">Exploring emerging technologies &amp; building practical real-world solutions.</text>
+
+      <!-- Focus Chips -->
+      <g>
+        <rect x="52" y="281" width="144" height="27" rx="8" fill="#FFFFFF" stroke="#0891B2" stroke-opacity="0.38" stroke-width="1"/>
+        <circle cx="67" cy="294.5" r="3" fill="#0891B2"/>
+        <text x="77" y="298.5" class="mono" font-size="10.8" font-weight="500" fill="#0F172A">AI-Assisted Dev</text>
+
+        <rect x="208" y="281" width="152" height="27" rx="8" fill="#FFFFFF" stroke="#7C3AED" stroke-opacity="0.38" stroke-width="1"/>
+        <circle cx="223" cy="294.5" r="3" fill="#7C3AED"/>
+        <text x="233" y="298.5" class="mono" font-size="10.8" font-weight="500" fill="#0F172A">Real-World Focus</text>
+
+        <rect x="372" y="281" width="166" height="27" rx="8" fill="#FFFFFF" stroke="#059669" stroke-opacity="0.40" stroke-width="1"/>
+        <circle cx="387" cy="294.5" r="3" fill="#059669"/>
+        <text x="397" y="298.5" class="mono" font-size="10.8" font-weight="500" fill="#0F172A">Open to Collaborate</text>
+      </g>
+    </g>
+
+    <!-- Right Column: Terminal Interface Panel -->
+    <g filter="url(#panel-shadow-l)">
+      <rect x="720" y="74" width="440" height="236" rx="12" fill="url(#term-bg-l)" stroke="url(#term-border-l)" stroke-width="1.2"/>
+      <!-- Terminal Header -->
+      <path d="M 732 74 H 1148 A 12 12 0 0 1 1160 86 V 102 H 720 V 86 A 12 12 0 0 1 732 74 Z" fill="#F1F5F9"/>
+      <line x1="720" y1="102" x2="1160" y2="102" stroke="#E2E8F0" stroke-width="1"/>
+      <circle cx="737" cy="88" r="3.5" fill="#CBD5E1"/>
+      <circle cx="750" cy="88" r="3.5" fill="#CBD5E1"/>
+      <circle cx="763" cy="88" r="3.5" fill="#CBD5E1"/>
+      <text x="780" y="92" class="mono" font-size="10.6" fill="#475569">developer-profile — terminal</text>
+      <text x="1144" y="92" text-anchor="end" class="mono" font-size="10" fill="#94A3B8">zsh</text>
+
+      <!-- Terminal Body -->
+      <text x="740" y="123" class="mono" font-size="11.5"><tspan fill="#059669" font-weight="700">$</tspan><tspan fill="#0F172A" dx="7">whoami</tspan></text>
+      <text x="740" y="140" class="mono" font-size="11.5"><tspan fill="#94A3B8">&gt;</tspan><tspan fill="#0E7490" font-weight="600" dx="7">Om Kumar Pandey</tspan><tspan fill="#475569" dx="6">(CSE Student)</tspan></text>
+
+      <text x="740" y="162" class="mono" font-size="11.5"><tspan fill="#059669" font-weight="700">$</tspan><tspan fill="#0F172A" dx="7">cat focus.json</tspan></text>
+      <text x="740" y="179" class="mono" font-size="11.3" fill="#64748B">{</text>
+      <text y="195" class="mono" font-size="11.3"><tspan x="756" fill="#6D28D9">"mindset"</tspan><tspan fill="#64748B">:</tspan><tspan x="832" fill="#047857">"innovation-driven"</tspan><tspan fill="#64748B">,</tspan></text>
+      <text y="211" class="mono" font-size="11.3"><tspan x="756" fill="#6D28D9">"build"</tspan><tspan fill="#64748B">:</tspan><tspan x="832" fill="#047857">"ai-assisted-dev"</tspan><tspan fill="#64748B">,</tspan></text>
+      <text y="227" class="mono" font-size="11.3"><tspan x="756" fill="#6D28D9">"vision"</tspan><tspan fill="#64748B">:</tspan><tspan x="832" fill="#047857">"aspiring entrepreneur"</tspan></text>
+      <text x="740" y="243" class="mono" font-size="11.3" fill="#64748B">}</text>
+
+      <text x="740" y="264" class="mono" font-size="11.5"><tspan fill="#059669" font-weight="700">$</tspan><tspan fill="#0F172A" dx="7">ls ./projects</tspan></text>
+      <text y="281" class="mono" font-size="11.5" font-weight="600"><tspan x="740" fill="#0891B2">BuildBid/</tspan><tspan x="826" fill="#6D28D9">EduVision/</tspan><tspan x="920" fill="#059669">SkillBarter/</tspan></text>
+
+      <text x="740" y="299" class="mono" font-size="11.5" font-weight="700" fill="#059669">$</text>
+      <rect x="753" y="289" width="7" height="12" rx="1" fill="#059669" class="cursor"/>
+    </g>
+
+    <!-- Bottom Telemetry Bar -->
+    <rect x="12" y="324" width="1176" height="44" fill="#F1F5F9" fill-opacity="0.72"/>
+    <line x1="12" y1="324" x2="1188" y2="324" stroke="#E2E8F0" stroke-width="1"/>
+
+    <text x="52" y="350" class="mono" font-size="11" fill="#64748B">
+      <tspan fill="#0891B2" font-weight="700">STACK</tspan>
+      <tspan fill="#CBD5E1">  //  </tspan>
+      <tspan fill="#1E293B">C++</tspan>
+      <tspan fill="#94A3B8"> · </tspan>
+      <tspan fill="#1E293B">Java</tspan>
+      <tspan fill="#94A3B8"> · </tspan>
+      <tspan fill="#1E293B">Python</tspan>
+      <tspan fill="#94A3B8"> · </tspan>
+      <tspan fill="#1E293B">JavaScript</tspan>
+      <tspan fill="#94A3B8"> · </tspan>
+      <tspan fill="#1E293B">Git &amp; GitHub</tspan>
+    </text>
+
+    <!-- Mini Telemetry Signal Bars -->
+    <g transform="translate(920, 338)">
+      <rect x="0" y="8" width="4" height="6" rx="1.5" fill="#0891B2" fill-opacity="0.55"/>
+      <rect x="7" y="5" width="4" height="9" rx="1.5" fill="#0891B2" fill-opacity="0.80"/>
+      <rect x="14" y="2" width="4" height="12" rx="1.5" fill="#7C3AED" fill-opacity="0.85"/>
+      <rect x="21" y="6" width="4" height="8" rx="1.5" fill="#7C3AED" fill-opacity="0.65"/>
+      <rect x="28" y="0" width="4" height="14" rx="1.5" fill="#059669" fill-opacity="0.90"/>
+    </g>
+
+    <text x="1160" y="350" text-anchor="end" class="mono" font-size="10.8" fill="#475569">
+      <tspan fill="#334155">github.com/Om-kumar-pandey</tspan>
+    </text>
+  </g>
+
+  <!-- Outer Card Border -->
+  <rect x="12" y="12" width="1176" height="356" rx="18" fill="none" stroke="url(#border-grad-l)" stroke-width="1.3"/>
+</svg>
