@@ -55,11 +55,19 @@ An honest snapshot of my current languages and tooling experience:
 
 | Skill | Level | Notes |
 | :--- | :--- | :--- |
-| **C++** | Basic | Foundational programming &amp; core concepts |
-| **Java** | Basic | Foundational programming &amp; core concepts |
-| **Python** | Basic | Foundational scripting &amp; core concepts |
-| **JavaScript** | Basic | Foundational web programming |
-| **Git &amp; GitHub** | Project Experience | Version control, branching &amp; team collaboration |
+| <img alt="C++" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" width="22" height="22" align="absmiddle" /> &nbsp;**C++** | Basic | Foundational programming &amp; core concepts |
+| <img alt="Java" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" width="22" height="22" align="absmiddle" /> &nbsp;**Java** | Basic | Foundational programming &amp; core concepts |
+| <img alt="Python" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" width="22" height="22" align="absmiddle" /> &nbsp;**Python** | Basic | Foundational scripting &amp; core concepts |
+| <img alt="JavaScript" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" width="22" height="22" align="absmiddle" /> &nbsp;**JavaScript** | Basic | Foundational web programming |
+| <img alt="Git" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" width="22" height="22" align="absmiddle" /> <picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=github&amp;theme=dark" /><source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=github&amp;theme=light" /><img alt="GitHub" src="https://skillicons.dev/icons?i=github&amp;theme=dark" width="22" height="22" align="absmiddle" /></picture> &nbsp;**Git &amp; GitHub** | Project Experience | Version control, branching &amp; team collaboration |
+
+<p align="left">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=cpp,java,python,js,git,github&amp;theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=cpp,java,python,js,git,github&amp;theme=light" />
+    <img alt="Technology icons: C++, Java, Python, JavaScript, Git, GitHub" src="https://skillicons.dev/icons?i=cpp,java,python,js,git,github&amp;theme=dark" height="44" />
+  </picture>
+</p>
 
 <p align="left">
   <img alt="C++ — Basic" src="https://img.shields.io/badge/C%2B%2B-Basic-0891B2?style=flat-square&amp;logo=cplusplus&amp;logoColor=white" />
@@ -74,38 +82,54 @@ An honest snapshot of my current languages and tooling experience:
 
 ## Featured Projects
 
-### 01 · [BuildBid](https://github.com/Om-kumar-pandey/BuildBid)
+<!-- PROJECTS:START -->
 
-> **Build Better. Bid Smarter.**
+<table width="100%" cellspacing="0" cellpadding="0">
+  <tr>
+    <td width="100%" align="left">
+      <a href="https://github.com/Om-kumar-pandey/BuildBid">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="./assets/projects/buildbid-dark.svg" />
+          <source media="(prefers-color-scheme: light)" srcset="./assets/projects/buildbid-light.svg" />
+          <img alt="BuildBid — Primary Featured Project" src="./assets/projects/buildbid-dark.svg" width="100%" />
+        </picture>
+      </a>
+      <br /><br />
+      <p align="left"><img alt="Java" title="Java" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" width="22" height="22" align="absmiddle" /> &nbsp;<img alt="Spring Boot" title="Spring Boot" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg" width="22" height="22" align="absmiddle" /> &nbsp;<img alt="JavaScript" title="JavaScript" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" width="22" height="22" align="absmiddle" /> &nbsp;<img alt="HTML5" title="HTML5" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" width="22" height="22" align="absmiddle" /> &nbsp;<img alt="CSS3" title="CSS3" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" width="22" height="22" align="absmiddle" /> &nbsp;<img alt="MySQL" title="MySQL" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" width="22" height="22" align="absmiddle" /> &nbsp;<img alt="Docker" title="Docker" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" width="22" height="22" align="absmiddle" /> &nbsp;&nbsp;|&nbsp;&nbsp; <a href="https://github.com/Om-kumar-pandey/BuildBid"><img alt="Explore Repository" src="https://img.shields.io/badge/Explore%20Repository-%E2%86%97-0891B2?style=flat-square&amp;labelColor=0B1120&amp;color=0891B2" /></a></p>
+      <sub><strong>Role:</strong> Led the majority of development and contributed extensively to core technical implementation.</sub>
+    </td>
+  </tr>
+</table>
 
-![Primary Featured Team Project](https://img.shields.io/badge/Primary%20Featured%20Team%20Project-0891B2?style=flat-square)
-![Role: Led Majority of Development](https://img.shields.io/badge/Role-Led%20Majority%20of%20Development-059669?style=flat-square)
+<table width="100%" cellspacing="8" cellpadding="0">
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/Om-kumar-pandey/EduVision">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="./assets/projects/eduvision-dark.svg" />
+          <source media="(prefers-color-scheme: light)" srcset="./assets/projects/eduvision-light.svg" />
+          <img alt="EduVision – Complaint Monitoring Portal" src="./assets/projects/eduvision-dark.svg" width="100%" />
+        </picture>
+      </a>
+      <br /><br />
+      <p align="left"><img alt="Java" title="Java" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" width="20" height="20" align="absmiddle" /> &nbsp;<img alt="Spring Boot" title="Spring Boot" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg" width="20" height="20" align="absmiddle" /> &nbsp;<img alt="JavaScript" title="JavaScript" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" width="20" height="20" align="absmiddle" /> &nbsp;<img alt="HTML5" title="HTML5" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" width="20" height="20" align="absmiddle" /> &nbsp;<img alt="CSS3" title="CSS3" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" width="20" height="20" align="absmiddle" /> &nbsp;<img alt="MySQL" title="MySQL" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" width="20" height="20" align="absmiddle" /><br /><br /><a href="https://github.com/Om-kumar-pandey/EduVision"><img alt="Explore Repository" src="https://img.shields.io/badge/Explore%20Repository-%E2%86%97-0891B2?style=flat-square&amp;labelColor=0B1120&amp;color=0891B2" /></a></p>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://github.com/Om-kumar-pandey/SkillBarter">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="./assets/projects/skillbarter-dark.svg" />
+          <source media="(prefers-color-scheme: light)" srcset="./assets/projects/skillbarter-light.svg" />
+          <img alt="SkillBarter" src="./assets/projects/skillbarter-dark.svg" width="100%" />
+        </picture>
+      </a>
+      <br /><br />
+      <p align="left"><picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=nextjs&amp;theme=dark" /><source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=nextjs&amp;theme=light" /><img alt="Next.js" title="Next.js" src="https://skillicons.dev/icons?i=nextjs&amp;theme=dark" width="20" height="20" align="absmiddle" /></picture> &nbsp;<img alt="React" title="React" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" width="20" height="20" align="absmiddle" /> &nbsp;<img alt="Tailwind CSS" title="Tailwind CSS" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg" width="20" height="20" align="absmiddle" /> &nbsp;<img alt="JavaScript" title="JavaScript" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" width="20" height="20" align="absmiddle" /> &nbsp;<img alt="Java" title="Java" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" width="20" height="20" align="absmiddle" /> &nbsp;<img alt="Spring Boot" title="Spring Boot" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg" width="20" height="20" align="absmiddle" /> &nbsp;<img alt="MySQL" title="MySQL" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" width="20" height="20" align="absmiddle" /><br /><br /><a href="https://github.com/Om-kumar-pandey/SkillBarter"><img alt="Explore Repository" src="https://img.shields.io/badge/Explore%20Repository-%E2%86%97-0891B2?style=flat-square&amp;labelColor=0B1120&amp;color=0891B2" /></a></p>
+      <sub>My Contributions: Frontend development, structural &amp; strategic planning, social media marketing, and team collaboration.</sub>
+    </td>
+  </tr>
+</table>
 
-A construction planning, cost estimation, contractor discovery, bidding, and project management platform that connects project owners with contractors and simplifies procurement and project tracking.
-
-- **My Role:** Led the majority of its development and contributed extensively to its technical implementation.
-- **Repository:** [github.com/Om-kumar-pandey/BuildBid](https://github.com/Om-kumar-pandey/BuildBid)
-
----
-
-### 02 · [EduVision – Complaint Monitoring Portal](https://github.com/Om-kumar-pandey/EduVision)
-
-![Project](https://img.shields.io/badge/Project-AICTE%20Portal-7C3AED?style=flat-square)
-
-A centralized AICTE dashboard for tracking institution-related complaints across the Regulation Bureau, PGRC, and other cells. It brings case status, ownership, action history, and reports together, while flagging potential overlaps and deadline risks to help officials coordinate effectively and resolve grievances on time.
-
-- **Repository:** [github.com/Om-kumar-pandey/EduVision](https://github.com/Om-kumar-pandey/EduVision)
-
----
-
-### 03 · [SkillBarter](https://github.com/Om-kumar-pandey/SkillBarter)
-
-![Collaborative Team Project](https://img.shields.io/badge/Collaborative%20Team%20Project-059669?style=flat-square)
-
-Student Skill Exchange Platform with JARVIS AI.
-
-- **My Contributions:** Frontend development, structural planning, feature organization, social media marketing, and digital outreach.
-- **Repository:** [github.com/Om-kumar-pandey/SkillBarter](https://github.com/Om-kumar-pandey/SkillBarter)
+<!-- PROJECTS:END -->
 
 ---
 

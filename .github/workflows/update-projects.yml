@@ -1,0 +1,50 @@
+name: Update Featured Projects
+
+on:
+  schedule:
+    # Runs daily at 06:00 UTC to discover newly created eligible public repositories
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "scripts/featured_projects.json"
+      - "scripts/generate_projects.py"
+      - ".github/workflows/update-projects.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  update-projects:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout profile repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate project cards and update README
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python scripts/generate_projects.py
+
+      - name: Commit and push updates if changed
+        run: |
+          if [ -n "$(git status --porcelain README.md assets/projects/)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add README.md assets/projects/
+            git commit -m "chore: update featured project cards [skip ci]"
+            git push
+          else
+            echo "No changes detected; skipping commit."
+          fi

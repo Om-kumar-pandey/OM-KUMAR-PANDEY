@@ -1,0 +1,85 @@
+{
+  "username": "Om-kumar-pandey",
+  "profile_repo": "OM-KUMAR-PANDEY",
+  "excluded_repos": [
+    "OM-KUMAR-PANDEY",
+    "github-snake"
+  ],
+  "featured": [
+    {
+      "repo": "BuildBid",
+      "slug": "buildbid",
+      "index": "01",
+      "title": "BuildBid",
+      "tagline": "Build Better. Bid Smarter.",
+      "category": "Construction Tech",
+      "badge_label": "Primary Featured Team Project",
+      "role_note": "Led the majority of development and contributed extensively to core technical implementation.",
+      "primary": true,
+      "preserve_svgs": true,
+      "svg_dark": "./assets/projects/buildbid-dark.svg",
+      "svg_light": "./assets/projects/buildbid-light.svg",
+      "repo_url": "https://github.com/Om-kumar-pandey/BuildBid",
+      "live_url": null,
+      "description": "A full-stack construction marketplace and bidding platform connecting project owners with verified contractors, professionals, and material suppliers — streamlining cost estimation, tender comparison, hiring, procurement orders, and project tracking in one workflow.",
+      "tech_stack": [
+        "Java",
+        "Spring Boot",
+        "JavaScript",
+        "HTML5",
+        "CSS3",
+        "MySQL",
+        "Docker"
+      ]
+    },
+    {
+      "repo": "EduVision",
+      "slug": "eduvision",
+      "index": "02",
+      "title": "EduVision – Complaint Monitoring Portal",
+      "category": "AICTE Portal",
+      "badge_label": "AICTE Portal",
+      "role_note": null,
+      "primary": false,
+      "preserve_svgs": true,
+      "svg_dark": "./assets/projects/eduvision-dark.svg",
+      "svg_light": "./assets/projects/eduvision-light.svg",
+      "repo_url": "https://github.com/Om-kumar-pandey/EduVision",
+      "live_url": null,
+      "description": "A centralized AICTE dashboard for tracking institution-related complaints across the Regulation Bureau, PGRC, and other cells. It brings case status, ownership, action history, and reports together, while flagging potential overlaps and deadline risks to help officials coordinate effectively and resolve grievances on time.",
+      "tech_stack": [
+        "Java",
+        "Spring Boot",
+        "JavaScript",
+        "HTML5",
+        "CSS3",
+        "MySQL"
+      ]
+    },
+    {
+      "repo": "SkillBarter",
+      "slug": "skillbarter",
+      "index": "03",
+      "title": "SkillBarter",
+      "category": "EdTech · Team Project",
+      "badge_label": "Collaborative Team Project",
+      "role_note": "My Contributions: Frontend development, structural & strategic planning, social media marketing, and team collaboration.",
+      "primary": false,
+      "preserve_svgs": true,
+      "svg_dark": "./assets/projects/skillbarter-dark.svg",
+      "svg_light": "./assets/projects/skillbarter-light.svg",
+      "repo_url": "https://github.com/Om-kumar-pandey/SkillBarter",
+      "live_url": null,
+      "description": "Student Skill Exchange Platform with JARVIS AI.",
+      "tech_stack": [
+        "Next.js",
+        "React",
+        "Tailwind CSS",
+        "JavaScript",
+        "Java",
+        "Spring Boot",
+        "MySQL"
+      ]
+    }
+  ]
+}
