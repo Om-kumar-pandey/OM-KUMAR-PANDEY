@@ -157,12 +157,20 @@ Student Skill Exchange Platform with JARVIS AI.
 
 ## Contact
 
-Interested in collaborating on innovative ideas or real-world projects? Connect with me on GitHub:
+Interested in collaborating on innovative ideas or real-world projects? Connect with me on GitHub or via email:
 
 <p align="left">
   <a href="https://github.com/Om-kumar-pandey">
     <img alt="GitHub Profile" src="https://img.shields.io/badge/GitHub-Om--kumar--pandey-0B1120?style=for-the-badge&amp;logo=github&amp;logoColor=22D3EE" />
   </a>
+  &nbsp;
+  <a href="mailto:omkumarpandey4145@gmail.com">
+    <img alt="Email omkumarpandey4145@gmail.com" src="https://img.shields.io/badge/Email-omkumarpandey4145%40gmail.com-0B1120?style=for-the-badge&amp;logo=gmail&amp;logoColor=22D3EE" />
+  </a>
+</p>
+
+<p align="left">
+  <a href="mailto:omkumarpandey4145@gmail.com">omkumarpandey4145@gmail.com</a>
 </p>
 
 ---
