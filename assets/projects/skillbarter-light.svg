@@ -1,6 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 584 296" width="100%" role="img" aria-labelledby="sb-title-l sb-desc-l">
-  <title id="sb-title-l">03 · SkillBarter — Collaborative Team Project (Light Theme)</title>
-  <desc id="sb-desc-l">Student Skill Exchange Platform with JARVIS AI. Collaborative team project with frontend development, planning, and outreach contributions.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 584 248" width="100%" role="img" aria-labelledby="sb-title-l">
+  <title id="sb-title-l">SkillBarter (Light Theme)</title>
 
   <defs>
     <linearGradient id="sb-bg-l" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -14,87 +13,79 @@
     <linearGradient id="sb-top-l" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#059669"/>
       <stop offset="65%" stop-color="#10B981"/>
-      <stop offset="100%" stop-color="#0891B2" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#0891B2" stop-opacity="0.55"/>
     </linearGradient>
-    <radialGradient id="sb-glow-l" cx="38%" cy="50%" r="45%">
+    <linearGradient id="sb-word-l" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="70%" stop-color="#065F46"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="sb-bar-l" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="55%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#0891B2"/>
+    </linearGradient>
+    <radialGradient id="sb-glow-l" cx="38%" cy="50%" r="48%">
       <stop offset="0%" stop-color="#10B981" stop-opacity="0.16"/>
       <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
     </radialGradient>
+    <filter id="sb-title-glow-l" x="-10%" y="-35%" width="120%" height="170%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="2" flood-color="#0F172A" flood-opacity="0.14"/>
+    </filter>
     <pattern id="sb-grid-l" width="22" height="22" patternUnits="userSpaceOnUse">
       <path d="M 22 0 L 0 0 0 22" fill="none" stroke="#059669" stroke-width="0.5" stroke-opacity="0.14"/>
     </pattern>
     <clipPath id="sb-clip-l">
-      <rect x="1" y="1" width="582" height="294" rx="16"/>
+      <rect x="1" y="1" width="582" height="246" rx="16"/>
     </clipPath>
     <clipPath id="sb-bclip-l">
-      <rect x="14" y="14" width="556" height="106" rx="11"/>
+      <rect x="14" y="14" width="556" height="98" rx="12"/>
     </clipPath>
     <style>
       .sans { font-family: 'Segoe UI', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; }
-      .mono { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; }
     </style>
   </defs>
 
   <g clip-path="url(#sb-clip-l)">
-    <rect x="0" y="0" width="584" height="296" fill="url(#sb-bg-l)"/>
-    <rect x="0" y="0" width="584" height="3.5" fill="url(#sb-top-l)"/>
+    <rect x="0" y="0" width="584" height="248" fill="url(#sb-bg-l)"/>
+    <rect x="0" y="0" width="584" height="4" fill="url(#sb-top-l)"/>
   </g>
-  <rect x="1" y="1" width="582" height="294" rx="16" fill="none" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="1" y="1" width="582" height="246" rx="16" fill="none" stroke="#CBD5E1" stroke-width="1.3"/>
 
   <g clip-path="url(#sb-bclip-l)">
-    <rect x="14" y="14" width="556" height="106" fill="url(#sb-banner-l)"/>
-    <rect x="14" y="14" width="556" height="106" fill="url(#sb-grid-l)"/>
-    <rect x="14" y="14" width="556" height="106" fill="url(#sb-glow-l)"/>
+    <rect x="14" y="14" width="556" height="98" fill="url(#sb-banner-l)"/>
+    <rect x="14" y="14" width="556" height="98" fill="url(#sb-grid-l)"/>
+    <rect x="14" y="14" width="556" height="98" fill="url(#sb-glow-l)"/>
 
-    <g transform="translate(34, 38)">
-      <rect x="0" y="0" width="58" height="58" rx="13" fill="#FFFFFF" stroke="#059669" stroke-width="1.3"/>
-      <path d="M 14 23 L 40 23 M 34 17 L 41 23 L 34 29" fill="none" stroke="#059669" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M 44 36 L 18 36 M 24 30 L 17 36 L 24 42" fill="none" stroke="#0891B2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="translate(82, 34)">
+      <rect x="0" y="0" width="58" height="58" rx="14" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+      <path d="M 14 23 L 40 23 M 34 17 L 41 23 L 34 29" fill="none" stroke="#059669" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M 44 36 L 18 36 M 24 30 L 17 36 L 24 42" fill="none" stroke="#0891B2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
     </g>
 
-    <g transform="translate(120, 32)">
-      <rect x="0" y="18" width="96" height="40" rx="10" fill="#FFFFFF" fill-opacity="0.96" stroke="#059669" stroke-width="1.2"/>
-      <circle cx="17" cy="38" r="7" fill="#D1FAE5" stroke="#059669" stroke-width="1.2"/>
-      <text x="31" y="34" class="mono" font-size="8.6" font-weight="700" fill="#047857">OFFER</text>
-      <text x="31" y="46" class="sans" font-size="9.2" fill="#334155">Teach Skill</text>
+    <g transform="translate(168, 39)">
+      <rect x="0" y="0" width="96" height="48" rx="12" fill="#FFFFFF" fill-opacity="0.96" stroke="#059669" stroke-width="1.3"/>
+      <circle cx="24" cy="24" r="10" fill="#D1FAE5" stroke="#059669" stroke-width="1.3"/>
+      <rect x="42" y="16" width="40" height="6" rx="3" fill="#059669"/>
+      <rect x="42" y="27" width="30" height="5" rx="2.5" fill="#CBD5E1"/>
 
-      <path d="M 102 31 L 142 31" stroke="#059669" stroke-width="1.6" stroke-linecap="round"/>
-      <polygon points="140,27 148,31 140,35" fill="#059669"/>
-      <path d="M 148 45 L 108 45" stroke="#0891B2" stroke-width="1.6" stroke-linecap="round"/>
-      <polygon points="110,41 102,45 110,49" fill="#0891B2"/>
+      <path d="M 104 17 L 146 17" stroke="#059669" stroke-width="2" stroke-linecap="round"/>
+      <polygon points="144,12 154,17 144,22" fill="#059669"/>
+      <path d="M 154 31 L 112 31" stroke="#0891B2" stroke-width="2" stroke-linecap="round"/>
+      <polygon points="114,26 104,31 114,36" fill="#0891B2"/>
 
-      <rect x="154" y="18" width="96" height="40" rx="10" fill="#FFFFFF" fill-opacity="0.96" stroke="#0891B2" stroke-width="1.2"/>
-      <circle cx="171" cy="38" r="7" fill="#E0F2FE" stroke="#0891B2" stroke-width="1.2"/>
-      <text x="185" y="34" class="mono" font-size="8.6" font-weight="700" fill="#0E7490">NEED</text>
-      <text x="185" y="46" class="sans" font-size="9.2" fill="#334155">Learn Skill</text>
+      <rect x="162" y="0" width="96" height="48" rx="12" fill="#FFFFFF" fill-opacity="0.96" stroke="#0891B2" stroke-width="1.3"/>
+      <circle cx="186" cy="24" r="10" fill="#E0F2FE" stroke="#0891B2" stroke-width="1.3"/>
+      <rect x="204" y="16" width="40" height="6" rx="3" fill="#0891B2"/>
+      <rect x="204" y="27" width="30" height="5" rx="2.5" fill="#CBD5E1"/>
 
-      <rect x="268" y="30" width="122" height="32" rx="16" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1"/>
-      <circle cx="284" cy="46" r="4" fill="#7C3AED"/>
-      <text x="294" y="49" class="mono" font-size="8.6" font-weight="700" fill="#6D28D9">JARVIS AI</text>
-      <line x1="250" y1="42" x2="268" y2="46" stroke="#7C3AED" stroke-width="1" stroke-dasharray="2,2"/>
-
-      <rect x="86" y="0" width="76" height="16" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.8"/>
-      <text x="124" y="11" text-anchor="middle" class="mono" font-size="7.4" font-weight="700" fill="#475569">DIRECT SWAP</text>
+      <line x1="258" y1="24" x2="282" y2="24" stroke="#7C3AED" stroke-width="1.4" stroke-dasharray="3,3"/>
+      <circle cx="306" cy="24" r="22" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.3"/>
+      <path d="M 306 11 L 309.5 20.5 L 319 24 L 309.5 27.5 L 306 37 L 302.5 27.5 L 293 24 L 302.5 20.5 Z" fill="#7C3AED"/>
     </g>
-
-    <rect x="424" y="26" width="132" height="22" rx="11" fill="#D1FAE5" stroke="#059669" stroke-width="0.9" stroke-opacity="0.5"/>
-    <text x="490" y="41" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#047857" letter-spacing="0.6">03 · TEAM PROJECT</text>
   </g>
-  <rect x="14" y="14" width="556" height="106" rx="11" fill="none" stroke="#A7F3D0" stroke-width="0.9"/>
+  <rect x="14" y="14" width="556" height="98" rx="12" fill="none" stroke="#A7F3D0" stroke-width="0.9"/>
 
-  <text x="24" y="148" class="sans" font-size="22" font-weight="800" fill="#0F172A" letter-spacing="-0.3">SkillBarter</text>
-  <text x="146" y="147" class="mono" font-size="11.2" font-weight="700" fill="#059669">· Student Skill Exchange Platform</text>
-
-  <text x="24" y="176" class="sans" font-size="12.2" fill="#334155">A collaborative full-stack platform where college students exchange skills</text>
-  <text x="24" y="194" class="sans" font-size="12.2" fill="#334155">through direct barters or skill credits — featuring verified profiles, match</text>
-  <text x="24" y="212" class="sans" font-size="12.2" fill="#334155">discovery, session scheduling, and JARVIS, a Gemini-powered AI assistant.</text>
-
-  <rect x="24" y="224" width="536" height="26" rx="7" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="0.9"/>
-  <text x="34" y="241" class="sans" font-size="10.8" fill="#065F46">
-    <tspan font-weight="700" fill="#047857">Contribution: </tspan>Frontend dev · Structural &amp; strategic planning · Marketing · Teamwork
-  </text>
-
-  <line x1="24" y1="262" x2="560" y2="262" stroke="#CBD5E1" stroke-width="1"/>
-  <text x="24" y="280" class="mono" font-size="9.6" fill="#64748B" letter-spacing="0.5">COLLABORATIVE TEAM PROJECT</text>
-  <text x="560" y="280" text-anchor="end" class="mono" font-size="9.6" font-weight="700" fill="#059669" letter-spacing="0.5">SWAP · CREDITS · EDTECH</text>
+  <text x="292" y="198" text-anchor="middle" class="sans" font-size="76" font-weight="900" fill="url(#sb-word-l)" letter-spacing="-1.6" filter="url(#sb-title-glow-l)">SkillBarter</text>
+  <rect x="218" y="216" width="148" height="4.5" rx="2.25" fill="url(#sb-bar-l)"/>
 </svg>

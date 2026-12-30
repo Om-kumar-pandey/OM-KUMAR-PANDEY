@@ -5,8 +5,12 @@ Automatic GitHub Project Card Generator for Om-kumar-pandey/OM-KUMAR-PANDEY.
 - Zero external dependencies (pure Python 3 standard library).
 - Preserves manually curated featured projects (BuildBid, EduVision, SkillBarter)
   in their exact pinned order without overwriting their custom SVGs or descriptions.
+- Renders the clean refined layout:
+    1. Large, bold title SVG banner (no description inside banner).
+    2. Colorful dark/light-aware official technology icons below the banner.
+    3. Concise verified project description below the icons.
+    4. Explore Repository link (plus Live Demo link only if verified).
 - Discovers newly created eligible public repositories via GitHub REST API.
-- Generates matching dark/light SVG cards for new eligible repositories.
 - Updates ONLY the content inside <!-- PROJECTS:START --> ... <!-- PROJECTS:END -->
   in README.md.
 """
@@ -33,127 +37,168 @@ CONFIG_PATH = ROOT / "scripts" / "featured_projects.json"
 README_PATH = ROOT / "README.md"
 PROJECTS_DIR = ROOT / "assets" / "projects"
 
-# Colorful official technology icon definitions (Devicon CDN, verified 200 OK)
-# Dark/light dicts handle monochrome logos like Next.js or GitHub cleanly.
+SKILL_ICONS_BASE = "https://raw.githubusercontent.com/tandpfun/skill-icons/main/icons"
+
+# Direct GitHub-hosted colorful official technology icons (all verified 200 OK).
+# Dark/light entries adapt cleanly to both GitHub themes.
 TECH_ICON_MAP: dict[str, dict[str, str]] = {
-    "C++": {
-        "alt": "C++",
-        "src": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg",
-    },
-    "C": {
-        "alt": "C",
-        "src": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg",
-    },
+    "C++": {"alt": "C++", "src": f"{SKILL_ICONS_BASE}/CPP.svg"},
+    "C": {"alt": "C", "src": f"{SKILL_ICONS_BASE}/C.svg"},
     "Java": {
         "alt": "Java",
-        "src": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg",
+        "dark": f"{SKILL_ICONS_BASE}/Java-Dark.svg",
+        "light": f"{SKILL_ICONS_BASE}/Java-Light.svg",
     },
     "Spring Boot": {
         "alt": "Spring Boot",
-        "src": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg",
+        "dark": f"{SKILL_ICONS_BASE}/Spring-Dark.svg",
+        "light": f"{SKILL_ICONS_BASE}/Spring-Light.svg",
     },
     "Python": {
         "alt": "Python",
-        "src": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg",
+        "dark": f"{SKILL_ICONS_BASE}/Python-Dark.svg",
+        "light": f"{SKILL_ICONS_BASE}/Python-Light.svg",
     },
-    "JavaScript": {
-        "alt": "JavaScript",
-        "src": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg",
-    },
-    "TypeScript": {
-        "alt": "TypeScript",
-        "src": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg",
-    },
-    "HTML5": {
-        "alt": "HTML5",
-        "src": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg",
-    },
-    "HTML": {
-        "alt": "HTML5",
-        "src": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg",
-    },
-    "CSS3": {
-        "alt": "CSS3",
-        "src": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg",
-    },
-    "CSS": {
-        "alt": "CSS3",
-        "src": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg",
-    },
+    "JavaScript": {"alt": "JavaScript", "src": f"{SKILL_ICONS_BASE}/JavaScript.svg"},
+    "TypeScript": {"alt": "TypeScript", "src": f"{SKILL_ICONS_BASE}/TypeScript.svg"},
+    "HTML5": {"alt": "HTML5", "src": f"{SKILL_ICONS_BASE}/HTML.svg"},
+    "HTML": {"alt": "HTML5", "src": f"{SKILL_ICONS_BASE}/HTML.svg"},
+    "CSS3": {"alt": "CSS3", "src": f"{SKILL_ICONS_BASE}/CSS.svg"},
+    "CSS": {"alt": "CSS3", "src": f"{SKILL_ICONS_BASE}/CSS.svg"},
     "React": {
         "alt": "React",
-        "src": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
+        "dark": f"{SKILL_ICONS_BASE}/React-Dark.svg",
+        "light": f"{SKILL_ICONS_BASE}/React-Light.svg",
     },
     "Next.js": {
         "alt": "Next.js",
-        "dark": "https://skillicons.dev/icons?i=nextjs&theme=dark",
-        "light": "https://skillicons.dev/icons?i=nextjs&theme=light",
+        "dark": f"{SKILL_ICONS_BASE}/NextJS-Dark.svg",
+        "light": f"{SKILL_ICONS_BASE}/NextJS-Light.svg",
     },
     "Tailwind CSS": {
         "alt": "Tailwind CSS",
-        "src": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg",
+        "dark": f"{SKILL_ICONS_BASE}/TailwindCSS-Dark.svg",
+        "light": f"{SKILL_ICONS_BASE}/TailwindCSS-Light.svg",
     },
     "Node.js": {
         "alt": "Node.js",
-        "src": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg",
+        "dark": f"{SKILL_ICONS_BASE}/NodeJS-Dark.svg",
+        "light": f"{SKILL_ICONS_BASE}/NodeJS-Light.svg",
     },
     "MySQL": {
         "alt": "MySQL",
-        "src": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg",
+        "dark": f"{SKILL_ICONS_BASE}/MySQL-Dark.svg",
+        "light": f"{SKILL_ICONS_BASE}/MySQL-Light.svg",
     },
     "PostgreSQL": {
         "alt": "PostgreSQL",
-        "src": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg",
+        "dark": f"{SKILL_ICONS_BASE}/PostgreSQL-Dark.svg",
+        "light": f"{SKILL_ICONS_BASE}/PostgreSQL-Light.svg",
     },
-    "MongoDB": {
-        "alt": "MongoDB",
-        "src": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg",
-    },
-    "Docker": {
-        "alt": "Docker",
-        "src": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg",
-    },
-    "Dockerfile": {
-        "alt": "Docker",
-        "src": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg",
-    },
-    "Git": {
-        "alt": "Git",
-        "src": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg",
-    },
+    "MongoDB": {"alt": "MongoDB", "src": f"{SKILL_ICONS_BASE}/MongoDB.svg"},
+    "Docker": {"alt": "Docker", "src": f"{SKILL_ICONS_BASE}/Docker.svg"},
+    "Dockerfile": {"alt": "Docker", "src": f"{SKILL_ICONS_BASE}/Docker.svg"},
+    "Git": {"alt": "Git", "src": f"{SKILL_ICONS_BASE}/Git.svg"},
     "GitHub": {
         "alt": "GitHub",
-        "dark": "https://skillicons.dev/icons?i=github&theme=dark",
-        "light": "https://skillicons.dev/icons?i=github&theme=light",
+        "dark": f"{SKILL_ICONS_BASE}/Github-Dark.svg",
+        "light": f"{SKILL_ICONS_BASE}/Github-Light.svg",
     },
     "Kotlin": {
         "alt": "Kotlin",
-        "src": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kotlin/kotlin-original.svg",
+        "dark": f"{SKILL_ICONS_BASE}/Kotlin-Dark.svg",
+        "light": f"{SKILL_ICONS_BASE}/Kotlin-Light.svg",
     },
-    "Go": {
-        "alt": "Go",
-        "src": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/go/go-original.svg",
-    },
-    "Rust": {
-        "alt": "Rust",
-        "dark": "https://skillicons.dev/icons?i=rust&theme=dark",
-        "light": "https://skillicons.dev/icons?i=rust&theme=light",
-    },
+    "Go": {"alt": "Go", "src": f"{SKILL_ICONS_BASE}/GoLang.svg"},
+    "Rust": {"alt": "Rust", "src": f"{SKILL_ICONS_BASE}/Rust.svg"},
     "Shell": {
         "alt": "Bash",
-        "src": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bash/bash-original.svg",
+        "dark": f"{SKILL_ICONS_BASE}/Bash-Dark.svg",
+        "light": f"{SKILL_ICONS_BASE}/Bash-Light.svg",
     },
-    "Jupyter Notebook": {
-        "alt": "Jupyter",
-        "src": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jupyter/jupyter-original.svg",
+}
+
+# Exact curated display metadata matching the refined README layout so automated
+# runs NEVER overwrite curated descriptions, role labels, or accent colors.
+CURATED_DISPLAY_OVERRIDES: dict[str, dict[str, Any]] = {
+    "buildbid": {
+        "description_html": (
+            "<strong>Primary Project · Construction Tech</strong> — A construction planning, "
+            "cost estimation, contractor bidding, professional hiring, and material marketplace "
+            "platform built to simplify procurement, quotations, orders, and project tracking. "
+            "<em>(AI-assisted planning is proposed on the roadmap and is not yet implemented.)</em>"
+        ),
+        "role_label": "Role:",
+        "role_text": "Led the majority of development and contributed extensively to core technical implementation.",
+        "button_color": "0891B2",
+        "img_alt": "BuildBid — Primary Featured Project",
+        "icon_size": 24,
+    },
+    "eduvision": {
+        "description_html": (
+            "A centralized AICTE dashboard for tracking institution-related complaints across "
+            "the Regulation Bureau, PGRC, and other cells. It brings case status, ownership, "
+            "action history, and reports together, while flagging potential overlaps and "
+            "deadline risks to help officials coordinate effectively and resolve grievances "
+            "on time."
+        ),
+        "role_label": None,
+        "role_text": None,
+        "button_color": "7C3AED",
+        "img_alt": "EduVision – Complaint Monitoring Portal",
+        "icon_size": 22,
+    },
+    "skillbarter": {
+        "description_html": (
+            "A collaborative student skill-exchange platform where peers swap skills through "
+            "direct barters or skill credits, featuring scheduling, verified profiles, and "
+            "JARVIS — a Gemini-powered AI learning assistant."
+        ),
+        "role_label": "My Contributions:",
+        "role_text": "Frontend development, structural & strategic planning, social media marketing, and team collaboration.",
+        "button_color": "059669",
+        "img_alt": "SkillBarter",
+        "icon_size": 22,
     },
 }
 
 ACCENT_PALETTES = [
-    {"dark": "#22D3EE", "dark_soft": "#0891B2", "dark_bg": "#082032", "light": "#0891B2", "light_bg": "#E0F2FE"},
-    {"dark": "#A78BFA", "dark_soft": "#7C3AED", "dark_bg": "#1B163A", "light": "#7C3AED", "light_bg": "#F3E8FF"},
-    {"dark": "#34D399", "dark_soft": "#059669", "dark_bg": "#062A26", "light": "#059669", "light_bg": "#ECFDF5"},
-    {"dark": "#38BDF8", "dark_soft": "#0284C7", "dark_bg": "#0A2038", "light": "#0284C7", "light_bg": "#E0F2FE"},
+    {
+        "dark_bg1": "#050C18", "dark_bg2": "#0B162B",
+        "dark_ban1": "#0D1A32", "dark_ban2": "#081325",
+        "dark_accent": "#22D3EE", "dark_accent2": "#38BDF8",
+        "dark_word1": "#FFFFFF", "dark_word2": "#E0F7FF", "dark_word3": "#7DD3FC",
+        "dark_glow": "#06B6D4", "dark_chip_bg": "#082032",
+        "light_bg1": "#FFFFFF", "light_bg2": "#F2F8FF",
+        "light_ban1": "#EBF5FF", "light_ban2": "#DCEBFA",
+        "light_accent": "#0891B2", "light_accent2": "#0284C7",
+        "light_word1": "#0F172A", "light_word2": "#0C3B66", "light_word3": "#0284C7",
+        "light_chip_bg": "#E0F2FE", "button_color": "0891B2",
+    },
+    {
+        "dark_bg1": "#060B18", "dark_bg2": "#0D1428",
+        "dark_ban1": "#111A36", "dark_ban2": "#091326",
+        "dark_accent": "#A78BFA", "dark_accent2": "#7C3AED",
+        "dark_word1": "#FFFFFF", "dark_word2": "#EDE9FE", "dark_word3": "#C4B5FD",
+        "dark_glow": "#7C3AED", "dark_chip_bg": "#181F44",
+        "light_bg1": "#FFFFFF", "light_bg2": "#F5F7FF",
+        "light_ban1": "#EEF2FF", "light_ban2": "#E0E7FF",
+        "light_accent": "#7C3AED", "light_accent2": "#6366F1",
+        "light_word1": "#0F172A", "light_word2": "#312E81", "light_word3": "#6D28D9",
+        "light_chip_bg": "#F3E8FF", "button_color": "7C3AED",
+    },
+    {
+        "dark_bg1": "#051018", "dark_bg2": "#071B24",
+        "dark_ban1": "#072227", "dark_ban2": "#0A192D",
+        "dark_accent": "#34D399", "dark_accent2": "#22D3EE",
+        "dark_word1": "#FFFFFF", "dark_word2": "#D1FAE5", "dark_word3": "#6EE7B7",
+        "dark_glow": "#10B981", "dark_chip_bg": "#062826",
+        "light_bg1": "#FFFFFF", "light_bg2": "#F2FBF7",
+        "light_ban1": "#ECFDF5", "light_ban2": "#E0F2FE",
+        "light_accent": "#059669", "light_accent2": "#0891B2",
+        "light_word1": "#0F172A", "light_word2": "#065F46", "light_word3": "#059669",
+        "light_chip_bg": "#ECFDF5", "button_color": "059669",
+    },
 ]
 
 
@@ -169,7 +214,7 @@ def xml_esc(text: str) -> str:
 def github_get_json(url: str, token: str | None = None) -> Any:
     headers = {
         "Accept": "application/vnd.github+json",
-        "User-Agent": "OM-KUMAR-PANDEY-Profile-Generator/1.0",
+        "User-Agent": "OM-KUMAR-PANDEY-Profile-Generator/2.0",
         "X-GitHub-Api-Version": "2022-11-28",
     }
     if token:
@@ -224,7 +269,6 @@ def extract_readme_summary(owner: str, repo_name: str, token: str | None = None)
     except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, ValueError):
         return ""
 
-    # Strip HTML comments, code blocks, images, and badges
     text = re.sub(r"<!--.*?-->", " ", text, flags=re.S)
     text = re.sub(r"```.*?```", " ", text, flags=re.S)
     text = re.sub(r"!\[[^\]]*\]\([^)]*\)", " ", text)
@@ -245,6 +289,13 @@ def extract_readme_summary(owner: str, repo_name: str, token: str | None = None)
         if len(candidate) >= 30:
             return candidate
     return ""
+
+
+def truncate_description(text: str, max_len: int = 240) -> str:
+    cleaned = re.sub(r"\s+", " ", text).strip()
+    if len(cleaned) <= max_len:
+        return cleaned
+    return textwrap.shorten(cleaned, width=max_len, placeholder="…")
 
 
 def infer_category(repo: dict[str, Any], languages: list[str]) -> str:
@@ -288,46 +339,52 @@ def normalize_tech_stack(languages: list[str], fallback_lang: str | None = None)
     return result[:7]
 
 
+def compute_title_font_size(title: str) -> int:
+    """Scale bold banner title cleanly inside 584px width without clipping."""
+    n = len(title)
+    if n <= 9:
+        return 76
+    if n <= 11:
+        return 70
+    if n <= 14:
+        return 58
+    if n <= 18:
+        return 48
+    return 40
+
+
 def render_svg_card(project: dict[str, Any], theme: str, palette_idx: int) -> str:
-    """Generate a dark or light 584x296 SVG project card matching the profile design."""
+    """Generate a clean 584x248 dark or light SVG banner with ONLY a large bold title + visual."""
     pal = ACCENT_PALETTES[palette_idx % len(ACCENT_PALETTES)]
     is_dark = theme == "dark"
+    p = "dark" if is_dark else "light"
 
-    bg1 = "#060C18" if is_dark else "#FFFFFF"
-    bg2 = "#0C1528" if is_dark else "#F4F8FF"
-    banner1 = "#0D1A32" if is_dark else "#EEF5FF"
-    banner2 = "#091325" if is_dark else "#E2EDFB"
+    bg1 = pal[f"{p}_bg1"]
+    bg2 = pal[f"{p}_bg2"]
+    ban1 = pal[f"{p}_ban1"]
+    ban2 = pal[f"{p}_ban2"]
+    accent = pal[f"{p}_accent"]
+    accent2 = pal[f"{p}_accent2"]
+    word1 = pal[f"{p}_word1"]
+    word2 = pal[f"{p}_word2"]
+    word3 = pal[f"{p}_word3"]
+    chip_bg = pal[f"{p}_chip_bg"]
     border = "#1E293B" if is_dark else "#CBD5E1"
     banner_border = "#1E3A5F" if is_dark else "#CBD5E1"
-    title_color = "#F8FAFC" if is_dark else "#0F172A"
-    body_color = "#CBD5E1" if is_dark else "#334155"
-    muted_color = "#94A3B8" if is_dark else "#64748B"
-    accent = pal["dark"] if is_dark else pal["light"]
-    accent_bg = pal["dark_bg"] if is_dark else pal["light_bg"]
-    divider = "#1E293B" if is_dark else "#CBD5E1"
+    tile_bg = "#0B1328" if is_dark else "#FFFFFF"
+    bar_track = "#1E293B" if is_dark else "#E2E8F0"
+    muted = "#334155" if is_dark else "#CBD5E1"
+    glow_color = pal["dark_glow"] if is_dark else "#0F172A"
+    glow_opacity = "0.52" if is_dark else "0.14"
 
-    idx = xml_esc(project["index"])
-    title = project["title"]
-    short_title = title if len(title) <= 26 else title[:24].rstrip() + "…"
-    category = xml_esc(project["category"].upper())
-    badge_text = xml_esc(f"{idx} · {project['category'].upper()}"[:22])
-    lang_label = xml_esc(" · ".join(project["tech_stack"][:3]).upper() or "OPEN SOURCE")
-    repo_name = xml_esc(project["repo"])
-
-    desc_clean = re.sub(r"\s+", " ", project["description"]).strip()
-    wrapped = textwrap.wrap(desc_clean, width=76)[:4]
-    if len(desc_clean) > len(" ".join(wrapped)) and wrapped:
-        wrapped[-1] = wrapped[-1][:72].rstrip(" ,.;:-") + "…"
-
-    desc_lines_svg = "\n".join(
-        f'  <text x="24" y="{180 + i * 19}" class="sans" font-size="12.2" fill="{body_color}">{xml_esc(line)}</text>'
-        for i, line in enumerate(wrapped)
-    )
-
+    raw_title = project["title"].strip()
+    display_title = raw_title if len(raw_title) <= 22 else raw_title[:20].rstrip() + "…"
+    font_size = compute_title_font_size(display_title)
+    title_y = 198 if font_size >= 60 else 192
     uid = f"{project['slug']}-{'d' if is_dark else 'l'}"
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 584 296" width="100%" role="img" aria-labelledby="{uid}-t {uid}-d">
-  <title id="{uid}-t">{idx} · {xml_esc(title)} ({theme.title()} Theme)</title>
-  <desc id="{uid}-d">{xml_esc(desc_clean)}</desc>
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 584 248" width="100%" role="img" aria-labelledby="{uid}-t">
+  <title id="{uid}-t">{xml_esc(raw_title)} ({theme.title()} Theme)</title>
 
   <defs>
     <linearGradient id="{uid}-bg" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -335,70 +392,81 @@ def render_svg_card(project: dict[str, Any], theme: str, palette_idx: int) -> st
       <stop offset="100%" stop-color="{bg2}"/>
     </linearGradient>
     <linearGradient id="{uid}-ban" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="{banner1}"/>
-      <stop offset="100%" stop-color="{banner2}"/>
+      <stop offset="0%" stop-color="{ban1}"/>
+      <stop offset="100%" stop-color="{ban2}"/>
     </linearGradient>
     <linearGradient id="{uid}-top" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="{accent}"/>
-      <stop offset="100%" stop-color="{accent}" stop-opacity="0.35"/>
+      <stop offset="65%" stop-color="{accent2}"/>
+      <stop offset="100%" stop-color="{accent}" stop-opacity="0.45"/>
     </linearGradient>
+    <linearGradient id="{uid}-word" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="{word1}"/>
+      <stop offset="70%" stop-color="{word2}"/>
+      <stop offset="100%" stop-color="{word3}"/>
+    </linearGradient>
+    <filter id="{uid}-glow" x="-10%" y="-35%" width="120%" height="170%">
+      <feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="{glow_color}" flood-opacity="{glow_opacity}"/>
+    </filter>
     <pattern id="{uid}-grid" width="22" height="22" patternUnits="userSpaceOnUse">
       <path d="M 22 0 L 0 0 0 22" fill="none" stroke="{accent}" stroke-width="0.5" stroke-opacity="0.14"/>
     </pattern>
     <clipPath id="{uid}-clip">
-      <rect x="1" y="1" width="582" height="294" rx="16"/>
+      <rect x="1" y="1" width="582" height="246" rx="16"/>
     </clipPath>
     <clipPath id="{uid}-bclip">
-      <rect x="14" y="14" width="556" height="106" rx="11"/>
+      <rect x="14" y="14" width="556" height="98" rx="12"/>
     </clipPath>
     <style>
       .sans {{ font-family: 'Segoe UI', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; }}
-      .mono {{ font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; }}
     </style>
   </defs>
 
   <g clip-path="url(#{uid}-clip)">
-    <rect x="0" y="0" width="584" height="296" fill="url(#{uid}-bg)"/>
-    <rect x="0" y="0" width="584" height="3.5" fill="url(#{uid}-top)"/>
+    <rect x="0" y="0" width="584" height="248" fill="url(#{uid}-bg)"/>
+    <rect x="0" y="0" width="584" height="4" fill="url(#{uid}-top)"/>
   </g>
-  <rect x="1" y="1" width="582" height="294" rx="16" fill="none" stroke="{border}" stroke-width="1.2"/>
+  <rect x="1" y="1" width="582" height="246" rx="16" fill="none" stroke="{border}" stroke-width="1.3"/>
 
   <g clip-path="url(#{uid}-bclip)">
-    <rect x="14" y="14" width="556" height="106" fill="url(#{uid}-ban)"/>
-    <rect x="14" y="14" width="556" height="106" fill="url(#{uid}-grid)"/>
+    <rect x="14" y="14" width="556" height="98" fill="url(#{uid}-ban)"/>
+    <rect x="14" y="14" width="556" height="98" fill="url(#{uid}-grid)"/>
 
-    <g transform="translate(34, 38)">
-      <rect x="0" y="0" width="58" height="58" rx="13" fill="{accent_bg}" stroke="{accent}" stroke-width="1.3"/>
-      <polyline points="21,21 13,29 21,37" fill="none" stroke="{accent}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-      <polyline points="37,21 45,29 37,37" fill="none" stroke="{accent}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-      <line x1="31" y1="18" x2="27" y2="40" stroke="{title_color}" stroke-width="1.9" stroke-linecap="round" opacity="0.8"/>
+    <g transform="translate(82, 34)">
+      <rect x="0" y="0" width="58" height="58" rx="14" fill="{chip_bg}" stroke="{accent}" stroke-width="1.5"/>
+      <polyline points="21,21 13,29 21,37" fill="none" stroke="{accent}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <polyline points="37,21 45,29 37,37" fill="none" stroke="{accent2}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="31" y1="18" x2="27" y2="40" stroke="{word1}" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
     </g>
 
-    <g transform="translate(116, 40)">
-      <rect x="0" y="0" width="224" height="54" rx="9" fill="{bg1}" fill-opacity="0.85" stroke="{banner_border}" stroke-width="0.9"/>
-      <circle cx="16" cy="17" r="3" fill="{accent}"/>
-      <circle cx="27" cy="17" r="3" fill="{muted_color}" opacity="0.5"/>
-      <circle cx="38" cy="17" r="3" fill="{muted_color}" opacity="0.35"/>
-      <text x="16" y="39" class="mono" font-size="10" font-weight="600" fill="{title_color}">repo/{repo_name[:22]}</text>
-    </g>
+    <g transform="translate(168, 33)">
+      <rect x="0" y="0" width="144" height="60" rx="10" fill="{tile_bg}" fill-opacity="0.92" stroke="{banner_border}" stroke-width="1"/>
+      <circle cx="18" cy="18" r="3.5" fill="{accent}"/>
+      <circle cx="30" cy="18" r="3.5" fill="{accent2}" opacity="0.8"/>
+      <circle cx="42" cy="18" r="3.5" fill="{muted}"/>
+      <rect x="14" y="31" width="114" height="6" rx="3" fill="{bar_track}"/>
+      <rect x="14" y="31" width="84" height="6" rx="3" fill="{accent}"/>
+      <rect x="14" y="44" width="114" height="6" rx="3" fill="{bar_track}"/>
+      <rect x="14" y="44" width="56" height="6" rx="3" fill="{accent2}"/>
 
-    <rect x="412" y="26" width="144" height="22" rx="11" fill="{accent_bg}" stroke="{accent}" stroke-width="0.9" stroke-opacity="0.7"/>
-    <text x="484" y="41" text-anchor="middle" class="mono" font-size="9.2" font-weight="700" fill="{accent}" letter-spacing="0.5">{badge_text}</text>
+      <rect x="160" y="0" width="174" height="60" rx="10" fill="{tile_bg}" fill-opacity="0.92" stroke="{banner_border}" stroke-width="1"/>
+      <rect x="176" y="36" width="16" height="12" rx="2.5" fill="{accent2}"/>
+      <rect x="200" y="26" width="16" height="22" rx="2.5" fill="{accent}"/>
+      <rect x="224" y="16" width="16" height="32" rx="2.5" fill="{accent2}"/>
+      <rect x="248" y="22" width="16" height="26" rx="2.5" fill="{accent}"/>
+      <rect x="272" y="30" width="16" height="18" rx="2.5" fill="{accent2}"/>
+      <rect x="296" y="20" width="16" height="28" rx="2.5" fill="{accent}"/>
+    </g>
   </g>
-  <rect x="14" y="14" width="556" height="106" rx="11" fill="none" stroke="{banner_border}" stroke-width="0.9"/>
+  <rect x="14" y="14" width="556" height="98" rx="12" fill="none" stroke="{banner_border}" stroke-width="0.9"/>
 
-  <text x="24" y="150" class="sans" font-size="22" font-weight="800" fill="{title_color}" letter-spacing="-0.3">{xml_esc(short_title)}</text>
-
-{desc_lines_svg}
-
-  <line x1="24" y1="262" x2="560" y2="262" stroke="{divider}" stroke-width="1"/>
-  <text x="24" y="280" class="mono" font-size="9.6" fill="{muted_color}" letter-spacing="0.5">{category}</text>
-  <text x="560" y="280" text-anchor="end" class="mono" font-size="9.6" font-weight="600" fill="{accent}" letter-spacing="0.4">{lang_label}</text>
+  <text x="292" y="{title_y}" text-anchor="middle" class="sans" font-size="{font_size}" font-weight="900" fill="url(#{uid}-word)" letter-spacing="-1.5" filter="url(#{uid}-glow)">{xml_esc(display_title)}</text>
+  <rect x="218" y="216" width="148" height="4.5" rx="2.25" fill="url(#{uid}-top)"/>
 </svg>
 """
 
 
-def render_tech_icon_html(tech_name: str, size: int = 20) -> str:
+def render_tech_icon_html(tech_name: str, size: int = 22) -> str:
     info = TECH_ICON_MAP.get(tech_name)
     if not info:
         return ""
@@ -420,15 +488,22 @@ def render_tech_icon_html(tech_name: str, size: int = 20) -> str:
     )
 
 
-def render_tech_row(tech_stack: list[str], size: int = 20) -> str:
-    icons = [render_tech_icon_html(t, size=size) for t in tech_stack if t in TECH_ICON_MAP]
-    return " &nbsp;".join(icons)
+def render_tech_icons_block(tech_stack: list[str], indent: str, size: int = 22) -> str:
+    lines = [render_tech_icon_html(t, size=size) for t in tech_stack if t in TECH_ICON_MAP]
+    if not lines:
+        return ""
+    inner = f" &nbsp;\n{indent}  ".join(lines)
+    return (
+        f'{indent}<p align="left">\n'
+        f'{indent}  {inner}\n'
+        f'{indent}</p>\n'
+    )
 
 
-def render_action_links(repo_url: str, live_url: str | None) -> str:
+def render_action_links(repo_url: str, live_url: str | None, button_color: str = "0891B2") -> str:
     links = [
         f'<a href="{xml_esc(repo_url)}">'
-        f'<img alt="Explore Repository" src="https://img.shields.io/badge/Explore%20Repository-%E2%86%97-0891B2?style=flat-square&amp;labelColor=0B1120&amp;color=0891B2" />'
+        f'<img alt="Explore Repository" src="https://img.shields.io/badge/Explore%20Repository-%E2%86%97-{button_color}?style=flat-square&amp;labelColor=0B1120&amp;color={button_color}" />'
         f'</a>'
     ]
     if live_url and live_url.startswith(("https://", "http://")):
@@ -440,19 +515,41 @@ def render_action_links(repo_url: str, live_url: str | None) -> str:
     return " &nbsp;".join(links)
 
 
+def get_display_meta(project: dict[str, Any], palette_idx: int = 0) -> dict[str, Any]:
+    override = CURATED_DISPLAY_OVERRIDES.get(project["repo"].lower())
+    if override:
+        return dict(override)
+
+    pal = ACCENT_PALETTES[palette_idx % len(ACCENT_PALETTES)]
+    role_note = project.get("role_note")
+    return {
+        "description_html": xml_esc(truncate_description(project["description"])),
+        "role_label": "Role:" if role_note else None,
+        "role_text": role_note,
+        "button_color": pal["button_color"],
+        "img_alt": project["title"],
+        "icon_size": 22,
+    }
+
+
 def render_primary_card_block(project: dict[str, Any]) -> str:
+    meta = get_display_meta(project, palette_idx=0)
     repo_url = xml_esc(project["repo_url"])
-    title = xml_esc(project["title"])
+    img_alt = xml_esc(meta["img_alt"])
     dark_src = xml_esc(project["svg_dark"])
     light_src = xml_esc(project["svg_light"])
-    tech_html = render_tech_row(project["tech_stack"], size=22)
-    actions_html = render_action_links(project["repo_url"], project.get("live_url"))
-    role_note = project.get("role_note")
-    role_html = (
-        f'\n      <sub><strong>Role:</strong> {xml_esc(role_note)}</sub>'
-        if role_note
-        else ""
+    tech_block = render_tech_icons_block(project["tech_stack"], indent="      ", size=meta["icon_size"])
+    actions_html = render_action_links(
+        project["repo_url"],
+        project.get("live_url"),
+        button_color=meta["button_color"],
     )
+    role_block = ""
+    if meta.get("role_label") and meta.get("role_text"):
+        role_block = (
+            f'      <p align="left"><sub><strong>{xml_esc(meta["role_label"])}</strong> '
+            f'{xml_esc(meta["role_text"])}</sub></p>\n'
+        )
 
     return (
         '<table width="100%" cellspacing="0" cellpadding="0">\n'
@@ -462,32 +559,38 @@ def render_primary_card_block(project: dict[str, Any]) -> str:
         '        <picture>\n'
         f'          <source media="(prefers-color-scheme: dark)" srcset="{dark_src}" />\n'
         f'          <source media="(prefers-color-scheme: light)" srcset="{light_src}" />\n'
-        f'          <img alt="{title} — Primary Featured Project" src="{dark_src}" width="100%" />\n'
+        f'          <img alt="{img_alt}" src="{dark_src}" width="100%" />\n'
         '        </picture>\n'
         '      </a>\n'
         '      <br /><br />\n'
-        f'      <p align="left">{tech_html} &nbsp;&nbsp;|&nbsp;&nbsp; {actions_html}</p>'
-        f'{role_html}\n'
+        f'{tech_block}'
+        f'      <p align="left">{meta["description_html"]}</p>\n'
+        f'{role_block}'
+        f'      <p align="left">{actions_html}</p>\n'
         '    </td>\n'
         '  </tr>\n'
         '</table>'
     )
 
 
-def render_secondary_cell(project: dict[str, Any]) -> str:
+def render_secondary_cell(project: dict[str, Any], palette_idx: int) -> str:
+    meta = get_display_meta(project, palette_idx=palette_idx)
     repo_url = xml_esc(project["repo_url"])
-    title = xml_esc(project["title"])
+    img_alt = xml_esc(meta["img_alt"])
     dark_src = xml_esc(project["svg_dark"])
     light_src = xml_esc(project["svg_light"])
-    tech_html = render_tech_row(project["tech_stack"], size=20)
-    actions_html = render_action_links(project["repo_url"], project.get("live_url"))
-    role_note = project.get("role_note")
-    role_line = (
-        f'\n      <sub>{xml_esc(role_note)}</sub>'
-        if role_note
-        else ""
+    tech_block = render_tech_icons_block(project["tech_stack"], indent="      ", size=meta["icon_size"])
+    actions_html = render_action_links(
+        project["repo_url"],
+        project.get("live_url"),
+        button_color=meta["button_color"],
     )
-    tech_block = f'{tech_html}<br /><br />' if tech_html else ""
+    role_block = ""
+    if meta.get("role_label") and meta.get("role_text"):
+        role_block = (
+            f'      <p align="left"><sub><strong>{xml_esc(meta["role_label"])}</strong> '
+            f'{xml_esc(meta["role_text"])}</sub></p>\n'
+        )
 
     return (
         '    <td width="50%" valign="top">\n'
@@ -495,12 +598,14 @@ def render_secondary_cell(project: dict[str, Any]) -> str:
         '        <picture>\n'
         f'          <source media="(prefers-color-scheme: dark)" srcset="{dark_src}" />\n'
         f'          <source media="(prefers-color-scheme: light)" srcset="{light_src}" />\n'
-        f'          <img alt="{title}" src="{dark_src}" width="100%" />\n'
+        f'          <img alt="{img_alt}" src="{dark_src}" width="100%" />\n'
         '        </picture>\n'
         '      </a>\n'
         '      <br /><br />\n'
-        f'      <p align="left">{tech_block}{actions_html}</p>'
-        f'{role_line}\n'
+        f'{tech_block}'
+        f'      <p align="left">{meta["description_html"]}</p>\n'
+        f'{role_block}'
+        f'      <p align="left">{actions_html}</p>\n'
         '    </td>'
     )
 
@@ -516,9 +621,9 @@ def render_projects_section(projects: list[dict[str, Any]]) -> str:
     if secondary_list:
         rows: list[str] = []
         for i in range(0, len(secondary_list), 2):
-            left = render_secondary_cell(secondary_list[i])
+            left = render_secondary_cell(secondary_list[i], palette_idx=i + 1)
             if i + 1 < len(secondary_list):
-                right = render_secondary_cell(secondary_list[i + 1])
+                right = render_secondary_cell(secondary_list[i + 1], palette_idx=i + 2)
             else:
                 right = '    <td width="50%" valign="top"></td>'
             rows.append(f'  <tr>\n{left}\n{right}\n  </tr>')
@@ -545,13 +650,16 @@ def discover_new_projects(
     username = config["username"]
     next_index = len(config["featured"]) + 1
     discovered: list[dict[str, Any]] = []
+    seen_slugs: set[str] = {p["slug"].lower() for p in config["featured"]}
 
     eligible_repos = []
+    seen_names: set[str] = set()
     for repo in repos:
         name = repo.get("name", "")
         lname = name.lower()
-        if not name:
+        if not name or lname in seen_names:
             continue
+        seen_names.add(lname)
         if lname in featured_names or lname in excluded_names:
             continue
         if repo.get("private") or repo.get("archived") or repo.get("fork"):
@@ -560,7 +668,6 @@ def discover_new_projects(
             continue
         eligible_repos.append(repo)
 
-    # Sort deterministically by creation date ascending (oldest new project first after pinned 3)
     eligible_repos.sort(key=lambda r: (r.get("created_at") or "", r.get("name", "").lower()))
 
     for repo in eligible_repos:
@@ -577,25 +684,29 @@ def discover_new_projects(
         elif repo.get("language"):
             languages = [repo["language"]]
 
-        # Skip empty/irrelevant repos without meaningful info
         if not description and not languages:
             continue
         if not description:
             description = f"Public repository built with {', '.join(languages[:3])}."
 
         slug = slugify(name)
+        if slug in seen_slugs:
+            continue
+        seen_slugs.add(slug)
+
         live_url = (repo.get("homepage") or "").strip()
         if not live_url.startswith(("https://", "http://")):
             live_url = None
 
+        category = infer_category(repo, languages)
         discovered.append(
             {
                 "repo": name,
                 "slug": slug,
                 "index": f"{next_index:02d}",
                 "title": name,
-                "category": infer_category(repo, languages),
-                "badge_label": infer_category(repo, languages),
+                "category": category,
+                "badge_label": category,
                 "role_note": None,
                 "primary": False,
                 "preserve_svgs": False,
@@ -686,6 +797,8 @@ def main() -> int:
     if not args.dry_run:
         PROJECTS_DIR.mkdir(parents=True, exist_ok=True)
         for i, proj in enumerate(new_projects):
+            if proj.get("preserve_svgs"):
+                continue
             dark_path = ROOT / proj["svg_dark"].lstrip("./")
             light_path = ROOT / proj["svg_light"].lstrip("./")
             dark_path.write_text(render_svg_card(proj, "dark", i), encoding="utf-8")
